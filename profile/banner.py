@@ -28,8 +28,18 @@ MS = 70
 HOLD, TRANS = 16, 6
 COLOURS = 256
 
-BOLD = "C:/Windows/Fonts/segoeuib.ttf"
-BOOK = "C:/Windows/Fonts/segoeui.ttf"
+# Where the tools' own repositories are checked out, for the banners this one is cut from.
+DEV = os.environ.get("COOKIEJAR_DEV", "F:/Dev")
+
+# Segoe UI where there is a Windows to lend it, and Inter, which the apps' own banners are set
+# in, everywhere else.
+SEGOE = ("C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/segoeui.ttf")
+INTER = [
+    os.environ.get("COOKIEJAR_FONT", ""),
+    "/usr/share/fonts/inter/InterVariable.ttf",
+    "/usr/share/fonts/truetype/inter/InterVariable.ttf",
+    DEV + "/Whisk/assets/fonts/InterVariable.ttf",
+]
 
 BG = (10, 11, 14)
 GOLD = (216, 169, 63)
@@ -45,36 +55,67 @@ SPAN = 0.40
 LAG = 0.30
 SLIDE = 26
 
+# The mark in the window bar, the name, the sentence, the pill, the banner it is cut from, and
+# where on that banner the app's window sits. A path that is not absolute is beside this file.
 TOOLS = [
+    ("VX", "Voxear", "A game engine inspired by Unity, for people who want more control over their engine.",
+     "Linux · Windows", "banners/voxear.png", (468, 46, 951, 473)),
+    ("VL", "Voxear Launcher", "Engine versions side by side, and every project opened with the one it was made for.",
+     "Linux · Windows", "banners/launcher.png", (468, 46, 951, 473)),
+    ("GR", "Graphite", "A calm, familiar desktop for Linux, made for people who know Windows.",
+     "Linux", "banners/graphite.png", (466, 65, 953, 456)),
     ("TR", "CrumbTree", "A desktop git client with a clear, vertical commit graph.",
-     "Windows", "crumbtree.png", (442, 56, 987, 520)),
+     "Windows · Linux", "crumbtree.png", (442, 56, 987, 520)),
+    ("WH", "Whisk", "A small, fast code editor, with the parts of an IDE you use every day.",
+     "Windows · Linux", DEV + "/Whisk/assets/banner.png", (452, 46, 970, 487)),
     ("GB", "GameBridge", "One launcher for your Unity, Unreal and custom engine projects.",
-     "Windows", "F:/Dev/GameBridge/docs/banner.png", (470, 83, 956, 497)),
+     "Windows · Linux", DEV + "/GameBridge/docs/banner.png", (470, 83, 956, 497)),
+    # Postie's repository is still checked out under the name it started with.
+    ("PO", "Postie", "A mail client that waits in the tray and tells you the moment mail arrives.",
+     "Linux", DEV + "/EmailTool/docs/banner.png", (466, 68, 953, 482)),
+    ("VB", "VoxBase", "Mail, issues, notes, git, code and the Voxear launcher in one window.",
+     "Windows · Linux", "banners/voxbase.png", (468, 46, 951, 473)),
+    ("TJ", "The Jar", "Installs the CookieJarTools desktop apps and keeps them up to date.",
+     "Windows · Linux", "banners/thejar.png", (468, 46, 951, 473)),
     ("CK", "CookBook", "Documentation that lives in the editor, so the answer is where the work is.",
-     "Unity 6000.0+", "F:/Dev/CookieJar/Assets/CookieJarTools/Cookbook/Documentation~/hero.png",
+     "Unity 6000.0+", DEV + "/CookieJar/Assets/CookieJarTools/Cookbook/Documentation~/hero.png",
      (510, 64, 1000, 481)),
     ("BB", "Bakers Belt", "The editor shortcuts you reach for most, on Unity's main toolbar.",
-     "Unity 6000.3+", "F:/Dev/CookieJar/Assets/CookieJarTools/BakersBelt/Documentation~/hero.png",
+     "Unity 6000.3+", DEV + "/CookieJar/Assets/CookieJarTools/BakersBelt/Documentation~/hero.png",
      (520, 62, 1000, 470)),
     ("ET", "Editor Toast", "Says what just finished without stopping what you are doing.",
-     "Unity 6000.0+", "F:/Dev/CookieJar/Assets/CookieJarTools/EditorToast/Documentation~/hero.png",
+     "Unity 6000.0+", DEV + "/CookieJar/Assets/CookieJarTools/EditorToast/Documentation~/hero.png",
      (427, 66, 897, 466)),
     ("CT", "Crumb Trail", "A to do list inside the editor, so the next job is written down where the work is.",
-     "Unity 6000.0+", "F:/Dev/CookieJar/Assets/CookieJarTools/CrumbTrail/Documentation~/hero.png",
+     "Unity 6000.0+", DEV + "/CookieJar/Assets/CookieJarTools/CrumbTrail/Documentation~/hero.png",
      (468, 66, 926, 456)),
     ("SF", "Sifter", "A console worth reading, with every part of a stack trace coloured for what it is.",
-     "Unity 6000.0+", "F:/Dev/CookieJar/Assets/CookieJarTools/Sifter/Documentation~/hero.png",
+     "Unity 6000.0+", DEV + "/CookieJar/Assets/CookieJarTools/Sifter/Documentation~/hero.png",
      (516, 42, 985, 478)),
 ]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-F_WORD = ImageFont.truetype(BOLD, 21)
-F_NAME = ImageFont.truetype(BOLD, 44)
-F_DESC = ImageFont.truetype(BOOK, 16)
-F_PILL = ImageFont.truetype(BOLD, 15)
-F_MARK = ImageFont.truetype(BOLD, 13)
-F_JAR = ImageFont.truetype(BOLD, 19)
+
+
+def face(size, bold):
+    if os.path.exists(SEGOE[0]):
+        return ImageFont.truetype(SEGOE[0 if bold else 1], size)
+
+    path = next((p for p in INTER if p and os.path.exists(p)), None)
+    if path is None:
+        raise SystemExit("No Segoe UI or Inter found. Point COOKIEJAR_FONT at InterVariable.ttf.")
+    font = ImageFont.truetype(path, size)
+    font.set_variation_by_axes([14, 700 if bold else 400])
+    return font
+
+
+F_WORD = face(21, True)
+F_NAME = face(44, True)
+F_DESC = face(16, False)
+F_PILL = face(15, True)
+F_MARK = face(13, True)
+F_JAR = face(19, True)
 
 
 def accent_of(im):
@@ -265,7 +306,7 @@ def window(content, tool, accent, alpha):
 
 
 def dots(img, index, accent):
-    """Six marks along the bottom, so the shelf says how much of it there is."""
+    """A mark for each tool along the bottom, so the shelf says how much of it there is."""
     d = ImageDraw.Draw(img, "RGBA")
     x = 64
     for i in range(len(TOOLS)):

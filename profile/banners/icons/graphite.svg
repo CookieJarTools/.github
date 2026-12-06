@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Graphite: a window on its desktop, in the shell's indigo. -->
+  <rect x="64" y="64" width="896" height="896" rx="208" fill="#5e6ad2"/>
+  <rect x="244" y="284" width="536" height="376" rx="56" fill="none" stroke="#fff" stroke-width="56"/>
+  <rect x="392" y="752" width="240" height="56" rx="28" fill="#fff"/>
+</svg>

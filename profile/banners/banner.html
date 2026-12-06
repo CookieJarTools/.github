@@ -1,0 +1,283 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!--
+  Banners for the apps that had none of their own, in the house layout that Postie, Whisk and
+  GameBridge already use: the icon, the name and a sentence on the left, the app itself on the right.
+
+  One page draws all of them. The app is named in the address, as banner.html#voxbase, and
+  render.sh asks for each in turn. Voxear, the launcher and Graphite show a real screenshot;
+  VoxBase and The Jar have none yet, so their windows are built here from the apps' own colours.
+-->
+<style>
+  :root {
+    --bg: #08090a; --line: #1f2023; --line-strong: #2a2c30;
+    --fg: #f7f8f8; --fg-muted: #8a8f98;
+    --accent: #5e6ad2; --on-accent: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    font-family: Inter, sans-serif;
+    color: var(--fg);
+    letter-spacing: -0.011em;
+    position: relative;
+  }
+
+  .intro { position: absolute; left: 80px; top: 50%; transform: translateY(-50%); width: 450px; }
+  .intro img { width: 76px; height: 76px; display: block; margin-bottom: 28px; }
+  .intro h1 { font-size: 64px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+  .intro h1.long { font-size: 52px; }
+  .intro p { margin-top: 20px; font-size: 21px; line-height: 1.5; color: var(--fg-muted); }
+  .pills { display: flex; gap: 10px; margin-top: 30px; }
+  .pill { height: 38px; padding: 0 16px; border-radius: 7px; display: inline-flex; align-items: center;
+          font-size: 15px; font-weight: 500; border: 1px solid var(--line-strong); color: var(--fg); white-space: nowrap; }
+  .pill.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .window {
+    position: absolute; left: 596px; top: 54px; width: 624px; height: 532px;
+    border: 1px solid var(--line-strong); border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden; font-size: 13px;
+  }
+  .window .shot { display: block; position: absolute; }
+  /* Graphite's Control Panel is shown whole, so its window takes the screenshot's own shape. */
+  body.graphite .window { top: 80px; height: 481px; }
+  .scene { display: none; }
+  .scene.on { display: block; width: 100%; height: 100%; }
+
+  /* The launcher's screenshot is wider than the window, so it is shown whole across and the
+     empty part of its window carried on underneath in its own two colours. */
+  .launcher { background: linear-gradient(90deg, #0b0c10 0 133px, #16171b 133px 134px, #101115 134px); }
+
+  /* VoxBase, from app/src/theme/tokens.css. */
+  .voxbase {
+    --surface: oklch(0.148 0.006 270); --vbg: oklch(0.172 0.006 270); --raised: oklch(0.2 0.006 270);
+    --active: oklch(0.248 0.006 270); --vline: oklch(0.255 0.006 270); --vline-strong: oklch(0.31 0.006 270);
+    --text: oklch(0.955 0.004 270); --dim: oklch(0.72 0.008 270); --faint: oklch(0.54 0.01 270);
+    --vaccent: oklch(0.6 0.15 277); --vaccent-text: oklch(0.8 0.1 277); --vaccent-dim: oklch(0.6 0.15 277 / 0.16);
+    --ok: oklch(0.73 0.13 158); --warn: oklch(0.78 0.12 70); --info: oklch(0.72 0.11 245);
+    background: var(--surface); color: var(--text); display: flex; flex-direction: column;
+  }
+  .voxbase.on { display: flex; }
+  .vb-title { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px; flex-shrink: 0; }
+  .vb-title img { width: 18px; height: 18px; }
+  .vb-title b { font-weight: 600; }
+  .vb-search { margin-left: 26px; width: 250px; height: 26px; border-radius: 6px; background: var(--raised); color: var(--faint);
+               display: flex; align-items: center; gap: 8px; padding: 0 9px; font-size: 12px; }
+  .vb-search kbd { margin-left: auto; font: 500 10.5px Inter, sans-serif; border: 1px solid var(--vline-strong); border-radius: 4px; padding: 1px 5px; }
+  .vb-body { flex: 1; display: flex; min-height: 0; }
+  .vb-side { width: 168px; padding: 6px 8px; flex-shrink: 0; }
+  .vb-nav { height: 30px; border-radius: 6px; display: flex; align-items: center; gap: 9px; padding: 0 9px; color: var(--dim); font-weight: 500; }
+  .vb-nav.on { background: var(--active); color: var(--text); }
+  .vb-nav i { margin-left: auto; font-style: normal; font-size: 11px; color: var(--faint); }
+  .vb-sub { margin: 14px 0 4px 9px; font-size: 11px; font-weight: 500; color: var(--faint); }
+  .vb-main { flex: 1; background: var(--vbg); border-top-left-radius: 10px; border: 1px solid var(--vline); border-right: 0; border-bottom: 0; min-width: 0; }
+  .vb-head { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--vline); }
+  .vb-head b { font-size: 14px; font-weight: 600; }
+  .vb-head span { color: var(--faint); font-size: 12px; }
+  .vb-head .seg { margin-left: auto; display: flex; gap: 2px; background: var(--surface); border-radius: 6px; padding: 2px; }
+  .vb-head .seg em { font-style: normal; height: 22px; padding: 0 9px; border-radius: 4px; display: flex; align-items: center; font-size: 12px; font-weight: 500; color: var(--dim); }
+  .vb-head .seg em.on { background: var(--active); color: var(--text); }
+  .vb-group { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: var(--raised); font-size: 12px; font-weight: 500; }
+  .vb-group span { color: var(--faint); font-weight: 400; }
+  .vb-row { height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid oklch(0.205 0.006 270); }
+  .vb-row .key { width: 52px; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .vb-row .what { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vb-row .tag { margin-left: auto; flex-shrink: 0; height: 20px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--vline-strong);
+                 display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--dim); }
+  .vb-row .tag + .tag { margin-left: 0; }
+  .vb-row .tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--vaccent)); }
+  .vb-row .tag.link { border-color: transparent; background: var(--vaccent-dim); color: var(--vaccent-text); }
+  .vb-row .tag.link::before { display: none; }
+  .ring { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c); flex-shrink: 0; }
+  .ring.half { background: conic-gradient(var(--c) 0 50%, transparent 50%); background-clip: content-box; padding: 2px; }
+  .ring.done { background: var(--c); }
+
+  /* The Jar, from src/gui/theme.rs. */
+  .thejar {
+    --jbg: #18110c; --soft: #1e1610; --card: #261c15; --jactive: #382a1f; --jline: #33271d; --jline-strong: #4a392b;
+    --jfg: #f8ecdc; --jmuted: #c4ad94; --subtle: #93806c; --faint: #6e5d4d;
+    --jaccent: #eaa54f; --jaccent-soft: #4a331b; --jaccent-text: #f5c486; --on: #2b1808; --mint: #95d9b8; --mint-soft: #1f3a2f;
+    background: var(--jbg); color: var(--jfg);
+  }
+  .thejar.on { display: flex; }
+  .tj-side { width: 172px; background: var(--soft); border-right: 1px solid var(--jline); padding: 18px 10px; display: flex; flex-direction: column; flex-shrink: 0; }
+  .tj-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 18px; }
+  .tj-brand img { width: 36px; height: 36px; }
+  .tj-brand b { display: block; font-size: 18px; font-weight: 600; }
+  .tj-brand span { font-size: 11.5px; color: var(--subtle); }
+  .tj-nav { height: 34px; border-radius: 8px; display: flex; align-items: center; padding: 0 12px; font-weight: 500; color: var(--jmuted); }
+  .tj-nav.on { background: var(--jactive); color: var(--jfg); }
+  .tj-nav i { margin-left: auto; font-style: normal; min-width: 20px; height: 20px; border-radius: 10px; background: var(--jaccent); color: var(--on);
+              font-size: 11.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .tj-foot { margin-top: auto; padding: 0 6px; font-size: 11.5px; color: var(--faint); }
+  .tj-main { flex: 1; padding: 22px 22px 0; min-width: 0; }
+  .tj-top { display: flex; align-items: flex-start; }
+  .tj-top h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .tj-top p { margin-top: 5px; font-size: 12.5px; color: var(--subtle); }
+  .tj-btn { height: 30px; padding: 0 13px; border-radius: 8px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600;
+            background: var(--jactive); color: var(--jfg); white-space: nowrap; }
+  .tj-btn.primary { background: var(--jaccent); color: var(--on); }
+  .tj-top .tj-btn { margin-left: auto; }
+  .tj-label { margin: 22px 0 10px; font-size: 14px; font-weight: 600; color: var(--jmuted); }
+  .tj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tj-card { height: 150px; background: var(--card); border: 1px solid var(--jline); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; }
+  .tj-card .who { display: flex; gap: 12px; }
+  .tj-card .who img { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; }
+  .tj-card b { font-size: 14.5px; font-weight: 600; }
+  .tj-card p { margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--jmuted); }
+  .tj-card .foot { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+  .tj-card .ver { font-size: 11.5px; color: var(--subtle); white-space: nowrap; }
+  .tj-card .badge { height: 20px; padding: 0 8px; border-radius: 10px; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; white-space: nowrap;
+                    background: var(--mint-soft); color: var(--mint); }
+  .tj-card .badge.new { background: var(--jaccent-soft); color: var(--jaccent-text); }
+  .tj-card .foot .tj-btn { margin-left: auto; height: 28px; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <img id="icon" alt="" />
+    <h1 id="name"></h1>
+    <p id="blurb"></p>
+    <div class="pills"><span class="pill primary" id="runs"></span><span class="pill" id="terms"></span></div>
+  </div>
+
+  <div class="window">
+    <div class="scene" id="voxear"><img class="shot" src="shots/voxear.png" style="height: 530px; left: -150px; top: 0" alt="" /></div>
+    <div class="scene launcher" id="launcher"><img class="shot" src="shots/launcher.png" style="width: 790px; left: 0; top: 0" alt="" /></div>
+    <div class="scene" id="graphite"><img class="shot" src="shots/graphite.png" style="width: 624px; left: -1px; top: 0" alt="" /></div>
+
+    <div class="scene voxbase" id="voxbase">
+      <div class="vb-title">
+        <img src="icons/voxbase.svg" alt="" /><b>VoxBase</b>
+        <div class="vb-search">Search or run a command<kbd>Ctrl K</kbd></div>
+      </div>
+      <div class="vb-body">
+        <div class="vb-side">
+          <div class="vb-nav">Mail<i>3</i></div>
+          <div class="vb-nav on">Issues<i>7</i></div>
+          <div class="vb-nav">Notes</div>
+          <div class="vb-nav">Git</div>
+          <div class="vb-nav">Code</div>
+          <div class="vb-nav">Voxear</div>
+          <div class="vb-sub">Projects</div>
+          <div class="vb-nav on">Tidepool</div>
+          <div class="vb-nav">Lantern</div>
+          <div class="vb-sub">Views</div>
+          <div class="vb-nav">My issues</div>
+          <div class="vb-nav">This cycle</div>
+          <div class="vb-nav">Roadmap</div>
+        </div>
+        <div class="vb-main">
+          <div class="vb-head"><b>Tidepool</b><span>7 issues</span><div class="seg"><em class="on">List</em><em>Board</em></div></div>
+          <div id="issues"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene thejar" id="thejar">
+      <div class="tj-side">
+        <div class="tj-brand"><img src="icons/thejar.svg" alt="" /><div><b>The Jar</b><span>Freshly baked apps</span></div></div>
+        <div class="tj-nav on">Your jar<i>1</i></div>
+        <div class="tj-nav">Settings</div>
+        <div class="tj-foot">The Jar 0.3.0</div>
+      </div>
+      <div class="tj-main">
+        <div class="tj-top">
+          <div><h2>Your jar</h2><p>4 apps in the jar · 1 new batch waiting</p></div>
+          <span class="tj-btn">Check for updates</span>
+        </div>
+        <div class="tj-label">In the jar</div>
+        <div class="tj-grid" id="jar"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const APPS = {
+    voxear: {
+      name: 'Voxear', icon: 'icons/voxear.svg', accent: '#7480e0',
+      blurb: 'A game engine inspired by Unity, for people who want more control over their engine.',
+      runs: 'Linux · Windows', terms: 'Free to use'
+    },
+    launcher: {
+      name: 'Voxear Launcher', icon: 'icons/voxear.svg', accent: '#7480e0',
+      blurb: 'Engine versions side by side, and every project opened with the one it was made for.',
+      runs: 'Linux · Windows', terms: 'Free to use'
+    },
+    voxbase: {
+      name: 'VoxBase', icon: 'icons/voxbase.svg', accent: '#7f8beb',
+      blurb: 'Mail, issues, notes, git, code and the Voxear launcher in one window.',
+      runs: 'Windows · Linux', terms: 'Free for commercial use'
+    },
+    thejar: {
+      name: 'The Jar', icon: 'icons/thejar.svg', accent: '#eaa54f', onAccent: '#2b1808',
+      blurb: 'Installs the CookieJarTools desktop apps and keeps them up to date.',
+      runs: 'Windows · Linux', terms: 'Free for commercial use'
+    },
+    graphite: {
+      name: 'Graphite', icon: 'icons/graphite.svg', accent: '#5e6ad2',
+      blurb: 'A calm, familiar desktop for Linux, made for people who know Windows.',
+      runs: 'Linux', terms: 'Built on Arch Linux'
+    }
+  }
+
+  // render.sh asks for banner.html#name: one app, drawn at twice the size for high-DPI screens.
+  const id = location.hash.slice(1) || 'voxear'
+  const app = APPS[id]
+  document.documentElement.style.zoom = 2
+  document.documentElement.style.setProperty('--accent', app.accent)
+  document.documentElement.style.setProperty('--on-accent', app.onAccent || '#fff')
+  document.getElementById('icon').src = app.icon
+  document.getElementById('name').textContent = app.name
+  document.getElementById('name').className = app.name.length > 10 ? 'long' : ''
+  document.getElementById('blurb').textContent = app.blurb
+  document.getElementById('runs').textContent = app.runs
+  document.getElementById('terms').textContent = app.terms
+  document.getElementById(id).classList.add('on')
+  document.body.classList.add(id)
+
+  const groups = [
+    ['In progress', 'half', 'var(--warn)', [
+      ['TID-12', 'Tide heights drift after midnight', [['Bug', 'oklch(0.67 0.16 24)']], 'fix/timezone'],
+      ['TID-18', 'Draw the forecast as a line chart', [['Feature', 'var(--vaccent)']], ''],
+    ]],
+    ['Todo', '', 'var(--faint)', [
+      ['TID-21', 'Offline mode with a service worker', [['Feature', 'var(--vaccent)']], ''],
+      ['TID-22', 'Gale warnings on the home page', [['Design', 'var(--info)']], ''],
+      ['TID-25', 'Reply to the harbour office about data', [], 'From mail'],
+      ['TID-27', 'Write up the release notes', [['Docs', 'var(--ok)']], ''],
+    ]],
+    ['Done', 'done', 'var(--vaccent)', [
+      ['TID-9', 'Encode place names in the address', [['Bug', 'oklch(0.67 0.16 24)']], ''],
+      ['TID-7', 'Space out the forecast rows', [['Design', 'var(--info)']], ''],
+    ]],
+  ]
+  document.getElementById('issues').innerHTML = groups.map(([title, ring, colour, rows]) =>
+    `<div class="vb-group"><i class="ring ${ring}" style="--c:${colour}"></i>${title}<span>${rows.length}</span></div>` +
+    rows.map(([key, what, tags, link]) =>
+      `<div class="vb-row"><i class="ring ${ring}" style="--c:${colour}"></i><span class="key">${key}</span><span class="what">${what}</span>` +
+      (link ? `<span class="tag link">${link}</span>` : '') +
+      tags.map(([tag, c]) => `<span class="tag" style="--c:${c}">${tag}</span>`).join('') + '</div>').join('')
+  ).join('')
+
+  const jar = [
+    ['crumbtree.png', 'CrumbTree', 'A fast, friendly git client with a vertical commit graph.', '0.2.0', 'Fresh', 'Open'],
+    ['whisk.svg', 'Whisk', 'A small, fast code editor with Claude built in.', '0.3.2', 'New batch', 'Update'],
+    ['gamebridge.png', 'GameBridge', 'A launcher for Unity, Unreal and custom game engines.', '0.4.0', 'Fresh', 'Open'],
+    ['postie.png', 'Postie', 'A mail client that waits in the tray and tells you when mail arrives.', '0.1.4', '', 'Install'],
+  ]
+  document.getElementById('jar').innerHTML = jar.map(([icon, name, tagline, version, state, action]) =>
+    `<div class="tj-card"><div class="who"><img src="icons/${icon}" alt="" /><div><b>${name}</b><p>${tagline}</p></div></div>` +
+    `<div class="foot"><span class="ver">${version}</span>` +
+    (state ? `<span class="badge ${state === 'Fresh' ? '' : 'new'}">${state}</span>` : '') +
+    `<span class="tj-btn ${action === 'Open' ? '' : 'primary'}">${action}</span></div></div>`).join('')
+</script>
+</body>
+</html>

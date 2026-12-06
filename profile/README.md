@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/CookieJarTools/.github/main/profile/banner.png" alt="CookieJar Tools" width="1000">
 </p>
 
-<h3 align="center">A game engine, the desktop apps around it, and editor tools for Unity, all built while making games.</h3>
+<h3 align="center">A game engine, a Linux desktop, the apps around them, and editor tools for Unity, all built while making games.</h3>
 
 <p align="center">
   Everything here is free to use, in work you sell as well as work you do not.
@@ -10,6 +10,8 @@
 
 <p align="center">
   <a href="#voxear"><b>Voxear</b></a>
+  &nbsp;·&nbsp;
+  <a href="#graphite"><b>Graphite</b></a>
   &nbsp;·&nbsp;
   <a href="#desktop-apps"><b>Desktop apps</b></a>
   &nbsp;·&nbsp;
@@ -22,6 +24,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/1%20game%20engine-d8a93f?style=flat-square" alt="1 game engine">
+  <img src="https://img.shields.io/badge/1%20Linux%20desktop-d8a93f?style=flat-square" alt="1 Linux desktop">
   <img src="https://img.shields.io/badge/7%20desktop%20apps-5e6ad2?style=flat-square" alt="7 desktop apps">
   <img src="https://img.shields.io/badge/5%20Unity%20packages-3a3d45?style=flat-square" alt="5 Unity packages">
   <a href="#licence"><img src="https://img.shields.io/badge/licence-PolyForm%20Shield%201.0.0-3a3d45?style=flat-square" alt="licence PolyForm Shield 1.0.0"></a>
@@ -33,12 +36,12 @@
 
 <a href="https://github.com/CookieJarTools/Voxear"><img src="https://raw.githubusercontent.com/CookieJarTools/Voxear/master/docs/images/screenshots/editor-scene.webp" alt="The Voxear editor on a block-world island, with the Scene view, Hierarchy, Inspector and Blocks panel"></a>
 
-<h3 align="center"><a href="https://github.com/CookieJarTools/Voxear">A game engine for people who like how Unity works</a></h3>
+<h3 align="center"><a href="https://github.com/CookieJarTools/Voxear">A game engine inspired by Unity, for people who want more control over their engine</a></h3>
 
 <p align="center">
-  Fast, open and yours to change: a Rust core, a Vulkan renderer, C# scripting on .NET,
+  Completely free to use, and open all the way down: a Rust core, a Vulkan renderer, C# scripting on .NET,
   <br>
-  and an editor laid out the way Unity users expect. In early development, with nightly builds for Linux.
+  and an editor that feels familiar from the first minute. In early development, with nightly builds for Linux.
 </p>
 
 <p align="center">
@@ -80,7 +83,7 @@ add windows, commands and Inspector drawers to the editor.
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/CookieJarTools/VoxearLauncher"><img src="https://raw.githubusercontent.com/CookieJarTools/VoxearLauncher/master/docs/images/projects.png" alt="Voxear Launcher"></a>
+<a href="https://github.com/CookieJarTools/VoxearLauncher"><img src="https://raw.githubusercontent.com/CookieJarTools/.github/main/profile/banners/launcher.png" alt="Voxear Launcher"></a>
 
 ### [Voxear Launcher](https://github.com/CookieJarTools/VoxearLauncher)
 
@@ -105,6 +108,27 @@ and the launcher installs and updates from here.
 </td>
 </tr>
 </table>
+
+<br>
+
+## Graphite
+
+<a href="https://github.com/CookieJarTools/Graphite"><img src="https://raw.githubusercontent.com/CookieJarTools/.github/main/profile/banners/graphite.png" alt="Graphite: a calm, familiar desktop for Linux, made for people who know Windows"></a>
+
+<h3 align="center"><a href="https://github.com/CookieJarTools/Graphite">A calm, familiar desktop for Linux, made for people who know Windows</a></h3>
+
+<p align="center">
+  Graphite turns Arch Linux into a desktop that feels like home from the first minute, with a Start menu, a taskbar,
+  <br>
+  a Control Panel, Alt+Tab and Task Manager where you would look for them. It installs from a USB stick,
+  <br>
+  keeps itself up to date, and runs your Steam games.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Linux-3a3d45?style=flat-square" alt="platform Linux">
+  <img src="https://img.shields.io/badge/built%20on-Arch%20Linux-3a3d45?style=flat-square" alt="built on Arch Linux">
+</p>
 
 <br>
 
@@ -166,6 +190,8 @@ account in one place, with mail from people sorted ahead of everything else.
 <tr>
 <td width="50%" valign="top">
 
+<a href="https://github.com/CookieJarTools/VoxBase"><img src="https://raw.githubusercontent.com/CookieJarTools/.github/main/profile/banners/voxbase.png" alt="VoxBase"></a>
+
 ### [VoxBase](https://github.com/CookieJarTools/VoxBase)
 
 Mail, issues, notes, git, code and the Voxear launcher in one window. The modules are
@@ -176,6 +202,8 @@ message or an email subject.
 
 </td>
 <td width="50%" valign="top">
+
+<a href="https://github.com/CookieJarTools/TheJar"><img src="https://raw.githubusercontent.com/CookieJarTools/.github/main/profile/banners/thejar.png" alt="The Jar"></a>
 
 ### [The Jar](https://github.com/CookieJarTools/TheJar)
 
@@ -294,6 +322,7 @@ Or put the line straight into `Packages/manifest.json`:
 | [**Voxear**](https://github.com/CookieJarTools/Voxear) | Game engine | Linux, Windows | [PolyForm Shield 1.0.0](https://github.com/CookieJarTools/Voxear/blob/HEAD/LICENSE.md) |
 | [**Voxear Launcher**](https://github.com/CookieJarTools/VoxearLauncher) | Engine installs and projects | Linux, Windows | [PolyForm Shield 1.0.0](https://github.com/CookieJarTools/VoxearLauncher/blob/HEAD/LICENSE.md) |
 | [**Voxear Releases**](https://github.com/CookieJarTools/VoxearReleases) | Engine and launcher downloads | Linux, Windows | [PolyForm Shield 1.0.0](https://github.com/CookieJarTools/VoxearReleases/blob/HEAD/LICENSE.md) |
+| [**Graphite**](https://github.com/CookieJarTools/Graphite) | Linux desktop | Linux | Not set yet |
 | [**CrumbTree**](https://github.com/CookieJarTools/CrumbTree) | Git client | Windows, Linux | [PolyForm Shield 1.0.0](https://github.com/CookieJarTools/CrumbTree/blob/HEAD/LICENSE.md) |
 | [**Whisk**](https://github.com/CookieJarTools/Whisk) | Code editor | Windows, Linux | [PolyForm Shield 1.0.0](https://github.com/CookieJarTools/Whisk/blob/HEAD/LICENSE.md) |
 | [**GameBridge**](https://github.com/CookieJarTools/GameBridge) | Game project launcher | Windows, Linux | [PolyForm Shield 1.0.0](https://github.com/CookieJarTools/GameBridge/blob/HEAD/LICENSE.md) |
@@ -312,7 +341,8 @@ Or put the line straight into `Packages/manifest.json`:
 
 Everything here is under the
 [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/), and
-each repository carries its own copy in `LICENSE.md`.
+each repository carries its own copy in `LICENSE.md`. Graphite is the one exception for now: its licence has not
+been added yet.
 
 In plain terms: use it for anything, including games you sell, and change it to suit
 yourself. The one thing it does not allow is using it to build something that competes
